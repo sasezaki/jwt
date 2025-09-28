@@ -17,7 +17,7 @@ phpunit:
 .PHONY: infection
 infection:
 	@php -d assert.exception=1 -d zend.assertions=1 -d xdebug.mode=coverage vendor/bin/phpunit --coverage-xml=build/coverage-xml --log-junit=build/junit.xml $(PHPUNIT_FLAGS)
-	@php -d assert.exception=1 -d zend.assertions=1 vendor/bin/infection -v -s --threads=$(PARALLELISM) --coverage=build --skip-initial-tests $(INFECTION_FLAGS)
+	@php -d memory_limit=-1 -d assert.exception=1 -d zend.assertions=1 vendor/bin/infection -v -s --coverage=build --static-analysis-tool=phpstan --static-analysis-tool-options="--memory-limit=-1" $(INFECTION_FLAGS)
 
 .PHONY: phpcbf
 phpcbf:
